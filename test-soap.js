@@ -4,8 +4,8 @@
 
 log.info('=== soap module tests ===');
 
-// Public SOAP endpoint for testing: a number-to-words converter
-var WSDL_URL = 'https://www.dataaccess.com/webservicesserver/numberconversion.wso?WSDL';
+// Public SOAP endpoint for testing: information about countries
+var WSDL_URL = 'http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso?WSDL';
 
 // soap.describe - fetch and return WSDL service description
 log.info('--- describe ---');
@@ -18,11 +18,11 @@ log.info('soap.describe: PASS');
 log.info('--- call method ---');
 var result = soap.get(
     WSDL_URL,
-    'NumberToWords',            // method name
-    { ubiNum: 42 }              // parameters
+    'CapitalCity',              // method name
+    { sCountryISOCode: 'FR' }   // parameters
 );
 log.info('soap.get result: ' + JSON.stringify(result).substring(0, 100));
-assert.notEqual(result, null, 'SOAP call should return a result');
+assert.equal(result.CapitalCityResult, 'Paris', 'SOAP call should return the capital of France');
 log.info('soap.get: PASS');
 
 // soap.getLastResponseHeaders - headers from most recent SOAP call
