@@ -1,8 +1,8 @@
 // test-pdf.js
 // Tests all commands in the pdf module
-// Requires a sample PDF file - adjust path as needed
+// Uses the sample PDF bundled with the tests
 
-var PDF_PATH = 'C:\\Users\\rom\\Desktop\\test-pdf.pdf';
+var PDF_PATH = 'data/test-pdf.pdf';
 
 log.info('=== pdf module tests ===');
 

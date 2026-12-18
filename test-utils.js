@@ -47,7 +47,7 @@ log.info('utils.xmlToJson: PASS');
 
 // utils.writeCsv / utils.readCsv - CSV round-trip
 utils.transaction('csv');
-var csvPath = 'C:\\Users\\rom\\Desktop\\test-utils-output.csv';
+var csvPath = 'test-utils-output.csv';
 var csvData = [
     { name: 'Alice', age: '30', city: 'London' },
     { name: 'Bob',   age: '25', city: 'Paris'  }
